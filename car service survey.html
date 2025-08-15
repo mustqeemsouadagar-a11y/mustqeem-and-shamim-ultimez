@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>survey about carservice</title>
+</head>
+<body>
+<h1 style="color:goldenrod">survey for our  carservice</h1>
+<form>
+    <label for="name">name:</label><br>
+    <input type="text" name="name" required ><br>
+    <div class="form-group">
+                <label for="email" class="required">Email Address</label><br>
+                <input type="email" id="email" name="email" class="input-control" required>
+                <span class="error-message" id="email-error"><br>
+                    Please enter a valid email address</span>
+            </div><br>
+    <label  for="suggestions and review">suggestions and review</label><br>
+    <textarea name="suggestions" id="service rating" cols="30" rows="10"></textarea><br>
+<P>please Rate for ours services</P>
+<div class="form-group">
+                <label class="required">How would you rate the quality of the service you received?</label><br>
+               <label for="1"> 1</label>
+                <input type="radio" name="rating" value="1"><br>
+            <label for="2"> 2</label>
+            <input type="radio" name="rating" value="2"><br>
+            <label for="3"> 3</label>
+            <input type="radio" name="rating" value="3"><br>
+            <label for="4"> 4</label>
+            <input type="radio" name="rating" value="4"><br>
+            <label for="5"> 5</label>
+            <input type="radio" name="rating" value="5"><br>
+ <input type="hidden" id="staff-rating" name="staff-rating" required>
+                <span class="error-message" id="staff-error">Please select a rating</span>
+                </div><br>
+                 <!-- Staff Professionalism -->
+            <div class="form-group">
+                <label class="required">How would you rate the professionalism of our staff?</label><br>
+                <label for="1"> 1</label>
+                <input type="radio" name="rating" value="1"><br>
+            <label for="2"> 2</label>
+            <input type="radio" name="rating" value="2"><br>
+            <label for="3"> 3</label>
+            <input type="radio" name="rating" value="3"><br>
+            <label for="4"> 4</label>
+            <input type="radio" name="rating" value="4"><br>
+            <label for="5"> 5</label>
+            <input type="radio" name="rating" value="5"><br>
+                <input type="hidden" id="staff-rating" name="staff-rating" required>
+                <span class="error-message" id="staff-error">Please select a rating</span>
+            </div><br>
+            <!-- Overall Satisfaction -->
+            <div class="form-group">
+                <label class="required">Overall, how satisfied are you with your experience?</label><br>
+                <label for="1"> 1</label>
+                <input type="radio" name="rating" value="1"><br>
+            <label for="2"> 2</label>
+            <input type="radio" name="rating" value="2"><br>
+            <label for="3"> 3</label>
+            <input type="radio" name="rating" value="3"><br>
+            <label for="4"> 4</label>
+            <input type="radio" name="rating" value="4"><br>
+            <label for="5"> 5</label>
+            <input type="radio" name="rating" value="5"><br>
+                <input type="hidden" id="satisfaction-rating" name="satisfaction-rating" required>
+                <span class="error-message" id="satisfaction-error">Please select a rating</span>
+            </div><br>
+             <div class="form-group">
+                <label for="frequency" class="required">How often do you use our service?</label><br>
+                <select id="frequency" name="frequency" class="input-control" required>
+                    <option value="" selected disabled>Select an option</option>
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly">Monthly</option>
+                    <option value="rarely">Rarely</option>
+                    <option value="first">First time</option>
+                </select><br>
+                <span class="error-message" id="frequency-error">Please select an option</span>
+            </div><br>
+<label  for="What one thing would improve your experience?">What one thing would improve your experience?
+</label><br>
+    <textarea name="suggestions" id="service rating" cols="30" rows="10"></textarea><br>
+        <input type="submit" value="Submit Form">
+</form>
+</body>
+</html>

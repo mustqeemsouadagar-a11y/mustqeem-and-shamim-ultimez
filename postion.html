@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <style>
+            body{
+                background-color:khaki;
+                text-align:center;
+            }
+            h2{
+                color:green;
+                font-style:italic;
+            }
+            .static{
+                position:static;
+                border:3px solid blue;
+            }
+            .relative{
+                position:relative;
+                border:3px solid blue;
+                left:30px;
+            }
+            .fixed{
+                position:fixed;
+                border:3px solid blue;
+                bottom:10px;
+                right:0px;
+                width:500px;
+                height:200px;
+            }
+            .absolute_ancestor{
+                position:relative;
+                width:400px;
+                height:200px;
+                border:3px solid blue;
+            }
+            .absolute{
+                position: absolute;
+                top:80px;
+                right:0px;
+                height:100px;
+                width:200px;
+                border:3px solid blue;
+            }
+            .sticky{
+            position:webkit sticky;
+                position:sticky;
+                background-color:aqua;
+                border:3px solid blue;
+                top:0px;
+                padding:5px;
+            }
+            .slidebar{
+                position:fixed;
+                top:0px;
+                left:0px;
+                width:150px;
+                height:100%;
+                padding:20px;
+                color:white;
+                background-color:brown;
+            }
+            .sticky-box{
+                position:sticky;
+                top:0px;
+                background-color:green;
+                color:white;
+                padding:15px;
+            }
+        </style>
+        <title>Position Properties</title>
+    </head>
+    <body>
+        <h1>Position Properties</h1>
+        <h2>1.Static</h2>
+        <div class="static">This is a static example</div>
+        <h2>2.Relative</h2>
+        <div class="relative">This is a relative example</div>
+        <h2>3.Fixed</h2>
+        <div class="fixed">
+            <p style="font-size:20px; text-align:center; padding:50px 50px 50px 50px;">This is a example of fixed property</p>
+        </div>
+        <h2>4.Absolute</h2>
+        <div class="absolute_ancestor">This is relative with parent ancestor.
+        <div class="absolute">This is a absolute example</div>
+        </div>
+        <h2>5.Sticky</h2>
+        <div class="sticky">This is a sticky example</div>
+        <p style="font-size:20px; padding-bottom:800px;">
+
+The warm afternoon sun filtered through the leaves, casting a dappled pattern on the quiet path. Birds chirped softly in the distance as a gentle breeze carried the scent of wildflowers across the meadow. Time seemed to slow, and for a brief moment, the world felt perfectly at peace, untouched by the worries that usually filled the city.
+</p>
+          
+          <div class="slidebar">
+          <h2>Slidebar</h2>
+          <p>This is a fixed slidebar which stays on the left.</p>
+          <div class="main>This part will stick when scroll</div>
+          </div>"
+    </body>
+</html>

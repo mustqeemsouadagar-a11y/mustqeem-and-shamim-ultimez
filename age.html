@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body{
+            background: #000;
+        }
+    </style>
+  <title>Age Calculator</title>
+</head>
+<body>
+
+ <script>
+    function calculateAge(birthYear, currentYear) {
+      const birth = Number(birthYear);
+      const current = Number(currentYear);
+
+      if (isNaN(birth) || isNaN(current)) {
+          return("Invalid input: both birth year and current year must be numbers.");
+      }
+
+      const age = current - birth;
+
+      if (age < 0) {
+          return("Invalid input: current year cannot be earlier than birth year.");
+      }
+
+    return(`You are ${age} years old.`);
+    }
+
+    // Example call
+    console.log(calculateAge(1990, 2025));
+    console.log(calculateAge(2000, 1995));
+    console.log(calculateAge(1995, "2025"));
+    console.log(calculateAge("1996", 2025));
+    console.log(calculateAge("abcd", "xyz"));
+  </script>
+</body>
+</html>

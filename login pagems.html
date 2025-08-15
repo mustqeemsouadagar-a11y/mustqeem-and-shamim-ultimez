@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Example of attributes</title>
+    </head>
+    <body style="background-color:burlywood;">
+        <center>
+        <h1 style="color:blue; font-family:italic;" >Sign in to the app</h1>
+        <p style="color:gray; font-size:14;">Welcome! Please fill your details.</p>
+            <form action="./submit form" method="post" style="border:1px solid black; padding:20px; width:300px;">
+                <fieldset>
+                    <legend><b>User Login</b></legend>
+                <p style="color:red">Please enter a valid username:</p></p>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" placeholder="Enter your Username" required>
+                <br>
+                <p style="color:red">Please enter a valid email:</p></p>
+                <label for="email">Email:</label>
+                <input type="text" id="email" name="email" placeholder="Enter a email" required>
+                <br>
+                <p style="color:red">Please enter a correct password:</p>
+                <label for="password">Password:</label>
+                <input type="password" id="password"
+                name="password" placeholder="enter your password" required pattern="abc123">
+                <br><br>
+                <input type="submit" value="Login">
+             </fieldset>   
+            </form>
+            <hr style="width:300px;">
+            <p style="color:gray; font-size:10">Hint:Use 'abc123' as password</p>
+            </center>
+    </body>
+</html>

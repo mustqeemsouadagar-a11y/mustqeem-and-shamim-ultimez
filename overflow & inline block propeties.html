@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Overflow and Inline-Block Example</title>
+  <style>
+    /* Container demonstrating overflow */
+    .overflow-box {
+      width: 300px;
+      height: 150px;
+      border: 2px solid #333;
+      overflow: auto; /* try: hidden, scroll, auto */
+      padding: 10px;
+      margin-bottom: 30px;
+    }
+
+      .overflow-box {
+      width: 300px;
+      height: 150px;
+      border: 2px solid #333;
+      overflow: hidden; /* try: hidden, scroll, auto */
+      padding: 10px;
+      margin-bottom: 30px;
+    }
+
+      .overflow-box {
+      width: 300px;
+      height: 150px;
+      border: 2px solid #333;
+      overflow: scroll; /* try: hidden, scroll, auto */
+      padding: 10px;
+      margin-bottom: 30px;
+    }
+    /* Inline-block elements */
+    .inline-block-container {
+      border: 2px dashed #666;
+      padding: 10px;
+    }
+
+    .inline-block-box {
+      display: inline-block;
+      width: 100px;
+      height: 100px;
+      background-color: #4CAF50;
+      color: white;
+      text-align: center;
+      vertical-align: top;
+      margin: 5px;
+      line-height: 100px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🔁 Overflow Example</h2>
+  <div class="overflow-box">
+    This box has a fixed width and height. If the content inside is too large, scrollbars will appear based on the "overflow" property. You can try changing it to ⁠ hidden ⁠, ⁠ scroll ⁠, or ⁠ auto ⁠. <br><br>
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus suscipit commodo leo, at convallis turpis fermentum sit amet. Integer eget sem non purus consequat ullamcorper. Donec sed metus lorem.
+  </div>
+
+  <h2>📦 Inline-Block Example</h2>
+  <div class="inline-block-container">
+    <div class="inline-block-box">Box 1</div>
+    <div class="inline-block-box">Box 2</div>
+    <div class="inline-block-box">Box 3</div>
+    <div class="inline-block-box">Box 4</div>
+  </div>
+
+</body>
+</html>
