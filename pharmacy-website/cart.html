@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - MediCare</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-pills"></i>
+                    <span>MediCare</span>
+                </div>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Medicines</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="login.html" class="login-btn">Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <section class="cart-section">
+        <div class="container">
+            <h1>Shopping Cart</h1>
+            
+            <div id="emptyCart" style="display: none; text-align: center; padding: 3rem;">
+                <i class="fas fa-shopping-cart fa-5x" style="color: #ccc; margin-bottom: 1rem;"></i>
+                <h2>Your cart is empty</h2>
+                <p>Add some medicines to get started!</p>
+                <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+            </div>
+
+            <div id="cartContent" style="display: none;">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span>₹50.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">₹0.00</span>
+                    </div>
+                    <button class="btn btn-primary" onclick="proceedToCheckout()">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MediCare</h3>
+                    <p>Your trusted partner in healthcare</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: support@medicare.com</p>
+                    <p>Phone: 1-800-MEDICARE</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Cart page functionality
+        function displayCartItems() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            const cartContent = document.getElementById('cartContent');
+
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+                cartContent.style.display = 'none';
+                return;
+            }
+
+            emptyCart.style.display = 'none';
+            cartContent.style.display = 'flex';
+
+            container.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <div class="item-image">
+                        <i class="fas fa-pills fa-2x"></i>
+                    </div>
+                    <div class="item-details">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <p class="item-price">₹${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="item-quantity">
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                    </div>
+                    <div class="item-total">
+                        ₹${(item.price * item.quantity).toFixed(2)}
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart(${item.id})">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+
+            updateCartSummary();
+        }
+
+        function updateCartSummary() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const shipping = 50.00;
+            const total = subtotal + shipping;
+
+            document.getElementById('subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+            document.getElementById('total').textContent = `₹${total.toFixed(2)}`;
+        }
+
+        function updateQuantity(productId, quantity) {
+            if (quantity < 0) return;
+            
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            
+            if (itemIndex > -1) {
+                if (quantity === 0) {
+                    cart.splice(itemIndex, 1);
+                } else {
+                    cart[itemIndex].quantity = quantity;
+                }
+                
+                localStorage.setItem('cart', JSON.stringify(cart));
+                displayCartItems();
+                updateCartCount();
+            }
+        }
+
+        function removeFromCart(productId) {
+            if (confirm('Are you sure you want to remove this item?')) {
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const filteredCart = cart.filter(item => item.id !== productId);
+                localStorage.setItem('cart', JSON.stringify(filteredCart));
+                displayCartItems();
+                updateCartCount();
+            }
+        }
+
+        function proceedToCheckout() {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                alert('Please login to proceed with checkout');
+                window.location.href = 'login.html?redirect=cart.html';
+                return;
+            }
+            
+            window.location.href = 'checkout.html';
+        }
+
+        // Initialize cart page
+        document.addEventListener('DOMContentLoaded', function() {
+            displayCartItems();
+        });
+
+        // Add cart styles
+        const style = document.createElement('style');
+        style.textContent = `
+            .cart-section {
+                padding: 2rem 0;
+                min-height: 60vh;
+            }
+
+            .cart-section h1 {
+                margin-bottom: 2rem;
+                text-align: center;
+            }
+
+            .cart-content {
+                display: flex;
+                gap: 2rem;
+                align-items: flex-start;
+            }
+
+            .cart-items {
+                flex: 1;
+            }
+
+            .cart-item {
+                display: flex;
+                align-items: center;
+                gap: 1rem;
+                padding: 1rem;
+                background: white;
+                margin-bottom: 1rem;
+                border-radius: 10px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+
+            .item-image {
+                width: 80px;
+                height: 80px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: #f8f9fa;
+                border-radius: 10px;
+            }
+
+            .item-details {
+                flex: 1;
+            }
+
+            .item-details h3 {
+                margin-bottom: 0.5rem;
+            }
+
+            .item-price {
+                color: #28a745;
+                font-weight: bold;
+            }
+
+            .item-quantity {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+
+            .item-quantity button {
+                width: 30px;
+                height: 30px;
+                border: 1px solid #ddd;
+                background: white;
+                cursor: pointer;
+                border-radius: 5px;
+            }
+
+            .item-total {
+                font-weight: bold;
+                min-width: 80px;
+                text-align: right;
+            }
+
+            .remove-btn {
+                background: none;
+                border: none;
+                color: #dc3545;
+                cursor: pointer;
+                font-size: 1.2rem;
+            }
+
+            .cart-summary {
+                width: 300px;
+                background: white;
+                padding: 2rem;
+                border-radius: 10px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+
+            .summary-row {
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 1rem;
+            }
+
+            .summary-row.total {
+                font-weight: bold;
+                font-size: 1.2rem;
+                border-top: 1px solid #eee;
+                padding-top: 1rem;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 1rem;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 1rem;
+                text-decoration: none;
+                text-align: center;
+            }
+
+            .btn-primary {
+                background: #007bff;
+                color: white;
+            }
+
+            .btn-primary:hover {
+                background: #0056b3;
+            }
+
+            @media (max-width: 768px) {
+                .cart-content {
+                    flex-direction: column;
+                }
+                
+                .cart-summary {
+                    width: 100%;
+                }
+                
+                .cart-item {
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

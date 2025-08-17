@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Medicines - MediCare</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-pills"></i>
+                    <span>MediCare</span>
+                </div>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="products.html" class="active">Medicines</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search medicines...">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </div>
+                    <a href="cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </a>
+                    <a href="login.html" class="login-btn">Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <h1>All Medicines</h1>
+            
+            <!-- Filters -->
+            <div class="filters">
+                <div class="filter-group">
+                    <label>Category:</label>
+                    <select id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="Pain Relief">Pain Relief</option>
+                        <option value="Antibiotics">Antibiotics</option>
+                        <option value="Allergy">Allergy</option>
+                        <option value="Diabetes">Diabetes</option>
+                        <option value="Vitamins">Vitamins</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Prescription:</label>
+                    <select id="prescriptionFilter">
+                        <option value="">All</option>
+                        <option value="false">No Prescription</option>
+                        <option value="true">Prescription Required</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label>Sort by:</label>
+                    <select id="sortFilter">
+                        <option value="name">Name</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="product-grid" id="productsGrid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MediCare</h3>
+                    <p>Your trusted partner in healthcare</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: support@medicare.com</p>
+                    <p>Phone: 1-800-MEDICARE</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/products.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Products page specific functionality
+        function displayProducts(products = medicines) {
+            const container = document.getElementById('productsGrid');
+            if (!container) return;
+
+            container.innerHTML = products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-pills fa-3x"></i>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">₹${product.price.toFixed(2)}</p>
+                        <p class="product-description">${product.description}</p>
+                        <p class="product-category">Category: ${product.category}</p>
+                        ${product.prescription ? '<span class="prescription-badge">Prescription Required</span>' : ''}
+                        <button class="add-to-cart" onclick="addToCart(${product.id})">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                        <a href="product-detail.html?id=${product.id}" class="view-details">View Details</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter functionality
+        function applyFilters() {
+            let filtered = [...medicines];
+            
+            const category = document.getElementById('categoryFilter').value;
+            const prescription = document.getElementById('prescriptionFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+            
+            if (category) {
+                filtered = filtered.filter(p => p.category === category);
+            }
+            
+            if (prescription !== '') {
+                filtered = filtered.filter(p => p.prescription === (prescription === 'true'));
+            }
+            
+            switch(sort) {
+                case 'price-low':
+                    filtered.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    filtered.sort((a, b) => b.price - a.price);
+                    break;
+                case 'name':
+                    filtered.sort((a, b) => a.name.localeCompare(b.name));
+                    break;
+            }
+            
+            displayProducts(filtered);
+        }
+
+        // Search from URL parameter
+        function handleSearchFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const searchQuery = params.get('search');
+            
+            if (searchQuery) {
+                document.getElementById('searchInput').value = searchQuery;
+                const results = searchMedicines(searchQuery);
+                displayProducts(results);
+            } else {
+                displayProducts();
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            handleSearchFromURL();
+            
+            document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+            document.getElementById('prescriptionFilter').addEventListener('change', applyFilters);
+            document.getElementById('sortFilter').addEventListener('change', applyFilters);
+            
+            document.getElementById('searchInput').addEventListener('input', function(e) {
+                const query = e.target.value;
+                if (query.length > 2) {
+                    const results = searchMedicines(query);
+                    displayProducts(results);
+                } else if (query.length === 0) {
+                    displayProducts();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
